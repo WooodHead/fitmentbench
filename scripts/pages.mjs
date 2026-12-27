@@ -60,7 +60,8 @@ a:hover{text-decoration:underline}
 .fb-presets{display:flex;flex-wrap:wrap;gap:8px}
 .fb-chip{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .fb-chip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
-.fb-sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+.fb-sheet{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0;max-width:100%}
+.fb-sheet-flush{border:none;box-shadow:0 1px 3px rgba(30,41,59,.06)}
 .fb-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .fb-sheet-title{font-weight:800;font-size:15px;color:var(--ink)}
 .fb-form-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
@@ -120,7 +121,7 @@ table.fb-tbl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;c
 .fb-foot{margin-top:40px;padding:22px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink-3)}
 .fb-foot-in{max-width:1160px;margin:0 auto;padding:0 20px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:880px){
-  .fb-hero,.fb-panel-grid,.fb-cards-3,.fb-guides-list,.fb-price-grid{grid-template-columns:1fr}
+  .fb-hero,.fb-panel-grid,.fb-cards-3,.fb-guides-list,.fb-price-grid{grid-template-columns:minmax(0,1fr)}
   .fb-form-grid,.fb-kpi-band{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fb-links{display:none}
 }
@@ -403,7 +404,7 @@ export function renderApp(lang) {
   </div>
 
   <div data-panel="card" hidden>
-    <div class="fb-sheet">
+    <div class="fb-sheet fb-sheet-flush">
       <div class="fb-sheet-head">
         <span class="fb-sheet-title">${isZh ? '零脚本 HTML 车型兼容表' : 'Zero-JS Vehicle Compatibility Table HTML'}</span>
         <span class="fb-pill fb-pill-warn" id="card-bytes">0 B</span>
